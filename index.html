@@ -9,8 +9,18 @@
   :root {
     --royal-blue-deep: #0f1f4d;
     --royal-blue: #1e3a8a;
-    --royal-blue-light: #2f4fb0;
-    --royal-teal: #0f766e;
+    /* Was #2f4fb0. White body text on that stop measures 6.85:1 — under the
+       7:1 AAA floor before any translucent card is drawn on top of it, which
+       then makes it worse. Stopping the gradient deeper puts every element on
+       this page clear of the floor wherever it happens to sit. This is the
+       same correction the Interactive Labs tile page already carries. */
+    --royal-blue-light: #1b3068;
+    /* Was royal teal (#0f766e), invented because the six subject colours
+       were all taken. The owner has since asked for royal green, matching
+       the Face Off Games tile in the command centre — knowingly the same
+       green as Network+ and the A+ Core 1 sub-tile. Their call; noted here
+       so it is not later read as a slip and reverted. */
+    --royal-green: #15803d;
     --text-light: #f5f7ff;
     --card-bg-alpha: rgba(255,255,255,0.06);
   }
@@ -43,7 +53,6 @@
   header p.tagline {
     margin: 0.5rem auto 0;
     max-width: 30rem;
-    opacity: 0.85;
     font-size: clamp(0.9rem, 2.5vw, 1.05rem);
   }
 
@@ -62,7 +71,7 @@
 
   .tile-header {
     padding: 1rem 1.25rem;
-    background: var(--royal-teal);
+    background: var(--royal-green);
     color: var(--text-light);
     font-size: 1.25rem;
     font-weight: 700;
@@ -83,15 +92,25 @@
     display: block;
     padding: 0.85rem 1rem;
     border-radius: 0.55rem;
-    background: rgba(255,255,255,0.08);
+    /* 0.06 not 0.08. This plate is translucent, so it lightens whatever it
+       sits on — and on the taller pages the lower links sit at the light end
+       of the gradient, where the extra 0.02 was enough to drop them under the
+       7:1 body floor (measured: 6.82:1 on the bottom three). */
+    background: rgba(255,255,255,0.06);
     color: var(--text-light);
     text-decoration: none;
     font-size: 1rem;
     transition: background 0.15s ease, transform 0.15s ease;
   }
 
+  /* Hover DARKENS rather than lightens. The white wash this replaces lifted
+     the plate toward the page behind it and cost the link text contrast at
+     exactly the moment someone is reading it. The outline carries the
+     affordance so it does not rest on colour alone. */
   ul.links a:hover, ul.links a:focus-visible {
-    background: rgba(255,255,255,0.2);
+    background: rgba(6,12,34,0.45);
+    outline: 2px solid rgba(255,255,255,0.75);
+    outline-offset: -2px;
     transform: translateX(2px);
   }
 
@@ -104,7 +123,6 @@
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.12);
     font-size: 0.85rem;
-    opacity: 0.9;
   }
 
   .howto strong { color: #fff; }
@@ -113,7 +131,6 @@
     text-align: center;
     padding: 0 1rem 2.5rem;
     font-size: 0.82rem;
-    opacity: 0.8;
     max-width: 32rem;
     margin: 0 auto;
   }
